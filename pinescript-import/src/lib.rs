@@ -41,7 +41,7 @@ fn make_path_map(files: Vec<DirEntry>) -> HashMap<String, PathBuf>{
 }
 
 pub fn run() -> io::Result<()> {
-    let mut path = Path::new("..").canonicalize()?;
+    let mut path = Path::new(".").canonicalize()?;
     let project_dir = path.read_dir()?;
     let pine_files: Vec<DirEntry> = get_pinescript_files(project_dir);
 
