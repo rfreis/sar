@@ -1,5 +1,5 @@
-//@version=4
-study("Peterbolic SAR v1.1.5", shorttitle="Peterbolic SAR", overlay=true)
+//@version=6
+indicator("Peterbolic SAR v1.1.5", shorttitle="Peterbolic SAR", overlay=true)
 
 import header
 
@@ -8,11 +8,17 @@ import TSR
 
 [TC, T, SS, SC, S, SE, EC, up] = TSR()
 
-plotshape(SC and not up, color = color.yellow, style = shape.triangleup, location = location.belowbar, size = size.auto, transp = 0, title = "Setup to Buy")
+plotshape(SC and not up, color = color.new(color.yellow, 0), style = shape.triangleup, location = location.belowbar, size = size.auto, title = "Setup to Buy")
 
 plotshape(TC and up, color = color.green, style = shape.triangleup, location = location.belowbar, size = size.auto, title = "Trigger to Buy")
 
-plotshape(SC and up, color = color.yellow, style = shape.triangledown, location = location.abovebar, size = size.auto, transp = 0, title = "Setup to Sell")
+plotshape(SC and up, color = color.new(color.yellow, 0), style = shape.triangledown, location = location.abovebar, size = size.auto, title = "Setup to Sell")
 
 plotshape(TC and not up, color = color.red, style = shape.triangledown, location = location.abovebar, size = size.auto, title = "Trigger to Sell")
+
+// Alert conditions
+alertcondition(SC and not up, title="Setup to Buy Alert", message="Peterbolic SAR: Setup to Buy signal detected")
+alertcondition(TC and up, title="Trigger to Buy Alert", message="Peterbolic SAR: Trigger to Buy signal detected")
+alertcondition(SC and up, title="Setup to Sell Alert", message="Peterbolic SAR: Setup to Sell signal detected")
+alertcondition(TC and not up, title="Trigger to Sell Alert", message="Peterbolic SAR: Trigger to Sell signal detected")
 

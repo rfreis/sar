@@ -12,7 +12,7 @@ TSR() =>
 
     if barstate.isnew
         setup := low
-        trigger = float(na)
+        trigger := float(na)
 
     extreme_candle = false
     first_extreme_candle = false

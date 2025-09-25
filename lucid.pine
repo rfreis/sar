@@ -1,12 +1,12 @@
-//@version=4
-study("Lucid SAR v1.1.8", shorttitle="Lucid SAR", overlay=true)
+//@version=6
+indicator("Lucid SAR v1.1.8", shorttitle="Lucid SAR", overlay=true)
 
 import header
 
 
-AF_initial = input(0.02)
-AF_increment = input(0.02)
-AF_maximum = input(0.2)
+AF_initial = input.float(0.02, title="AF Initial")
+AF_increment = input.float(0.02, title="AF Increment")
+AF_maximum = input.float(0.2, title="AF Maximum")
 
 import LUCID_SAR
 
